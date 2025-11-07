@@ -15,7 +15,13 @@ async function getAllForkedRepos() {
             });
 
             const repos = await response.json();
-            
+
+            // Debug logging
+            console.log('Response status:', response.status);
+            console.log('Repos type:', typeof repos);
+            console.log('Is array:', Array.isArray(repos));
+            console.log('Repos content:', JSON.stringify(repos, null, 2));
+
             if (!repos || repos.length === 0) {
                 hasMore = false;
                 break;
